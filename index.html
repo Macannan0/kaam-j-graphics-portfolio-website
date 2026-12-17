@@ -246,13 +246,86 @@
     </dialog>
 
     <!-- =========================================================
-         SERVICES  (built once services are confirmed)
+         SERVICES
+         To change a service, edit its <li class="service"> block.
+         data-show-filter = which portfolio category "See examples" opens
+         (all / church / promotional / celebrations); leave it out for no link.
          ========================================================= -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
-        <p class="section-label">03 / Services</p>
-        <h2 class="section-title" id="services-title">What I can create for you</h2>
-        <p class="placeholder-note">Services: coming once you confirm what you offer.</p>
+        <div class="section-head">
+          <div>
+            <p class="section-label">03 / Services</p>
+            <h2 class="section-title" id="services-title">What I can create for you</h2>
+          </div>
+          <p class="section-intro">
+            From a single flyer to a full programme campaign, every design is
+            built around your message and finished with care.
+          </p>
+        </div>
+
+        <ul class="services-grid">
+          <li class="service">
+            <span class="service-num">01</span>
+            <h3 class="service-title">Event &amp; Programme Flyers</h3>
+            <p class="service-text">Flyers for programmes, conferences, crusades and meetings, with the what, when and where impossible to miss.</p>
+            <a class="service-link" href="#portfolio" data-show-filter="all">See examples <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="service">
+            <span class="service-num">02</span>
+            <h3 class="service-title">Church &amp; Ministry Graphics</h3>
+            <p class="service-text">Themes, series, weekly schedules and speaker announcements for churches and fellowships.</p>
+            <a class="service-link" href="#portfolio" data-show-filter="church">See examples <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="service">
+            <span class="service-num">03</span>
+            <h3 class="service-title">Promotional Adverts</h3>
+            <p class="service-text">Adverts that present your services, packages and prices clearly, and make it easy for people to book or buy.</p>
+            <a class="service-link" href="#portfolio" data-show-filter="promotional">See examples <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="service">
+            <span class="service-num">04</span>
+            <h3 class="service-title">Social Media Graphics</h3>
+            <p class="service-text">Designs made for WhatsApp, Instagram and Facebook, built to stand out while people scroll.</p>
+            <a class="service-link" href="#portfolio" data-show-filter="all">See examples <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="service">
+            <span class="service-num">05</span>
+            <h3 class="service-title">Birthday &amp; Celebration Graphics</h3>
+            <p class="service-text">Personal designs for birthdays and other special occasions, made to be shared.</p>
+            <a class="service-link" href="#portfolio" data-show-filter="celebrations">See examples <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="service">
+            <span class="service-num">06</span>
+            <h3 class="service-title">Posters &amp; Banners</h3>
+            <p class="service-text">Larger designs for events and promotions, prepared for screen or print.</p>
+          </li>
+        </ul>
+
+        <!-- How a project works (from the KAAM-J GRAPHICS terms) -->
+        <div class="process">
+          <h3 class="process-title">How a project works</h3>
+          <ol class="process-steps">
+            <li><span class="step-num">01</span><b>Brief</b><span>You share the details: text, dates, photos and logos.</span></li>
+            <li><span class="step-num">02</span><b>Deposit</b><span>A 50% deposit confirms your project and work begins.</span></li>
+            <li><span class="step-num">03</span><b>Design</b><span>You receive the first design by the agreed date.</span></li>
+            <li><span class="step-num">04</span><b>Revisions</b><span>Two rounds of changes are included. Extra rounds are GHS&nbsp;50 each.</span></li>
+            <li><span class="step-num">05</span><b>Delivery</b><span>Pay the balance and receive your final high-resolution files.</span></li>
+          </ol>
+        </div>
+
+        <!-- Pricing: edit the amounts here -->
+        <div class="pricing">
+          <div class="pricing-main">
+            <p class="pricing-label">Flyer designs</p>
+            <p class="pricing-amount"><small>From</small> GHS&nbsp;150</p>
+          </div>
+          <div class="pricing-detail">
+            <p>Standard flyers range from <strong>GHS&nbsp;150 to GHS&nbsp;250</strong>, depending on complexity and requirements.
+               Specialised designs are quoted per project, and urgent jobs may attract an additional charge.</p>
+            <a class="btn btn-primary" href="#contact">Request a quote</a>
+          </div>
+        </div>
       </div>
     </section>
 

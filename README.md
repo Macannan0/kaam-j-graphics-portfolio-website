@@ -40,8 +40,8 @@ assets/
 
 ## Status
 
-Done: header and navigation, hero, About, Portfolio.
-In progress: Services, Contact (with enquiry form), Footer.
+Done: header and navigation, hero, About, Portfolio, Services.
+In progress: Contact (with enquiry form), Footer.
 
 ## Credits
 

@@ -567,6 +567,76 @@ ul { list-style: none; }
 .lb-close { position: fixed; top: 1rem; right: 1rem; background: rgba(13,13,13,0.7); }
 
 
+/* ---------- 8d. Services ---------- */
+.services-grid { display: grid; gap: 1rem; }
+/* Tutorial technique refined: card lifts, background shifts, red line grows */
+.service {
+  position: relative; display: flex; flex-direction: column;
+  padding: 2rem 1.75rem 1.75rem;
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius);
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.service::before {
+  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px;
+  background: var(--c-red); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.service:hover { transform: translateY(-6px); background: var(--c-surface-2); border-color: #333; }
+.service:hover::before { transform: scaleX(1); }
+.service-num {
+  font-size: 0.7rem; font-weight: 600; font-stretch: 112%; letter-spacing: 0.18em;
+  color: #6f6c66; transition: color var(--dur) var(--ease);
+}
+.service:hover .service-num { color: var(--c-red); }
+.service-title {
+  margin-top: 2.25rem;
+  font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem); line-height: 1.05;
+}
+.service-text { margin-top: 0.8rem; color: var(--c-muted); font-size: 0.95rem; }
+.service-link {
+  margin-top: auto; padding-top: 1.5rem;
+  display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start;
+  font-size: 0.68rem; font-weight: 600; font-stretch: 112%;
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+.service-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform var(--dur) var(--ease); }
+.service-link:hover { color: var(--c-red); }
+.service-link:hover svg { transform: translateX(4px); }
+
+/* Process */
+.process { margin-top: clamp(4rem, 8vw, 6rem); }
+.process-title, .pricing-label {
+  font-size: 0.75rem; font-weight: 600; font-stretch: 125%;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--c-muted);
+}
+.process-steps { list-style: none; margin-top: 1.5rem; border-top: 1px solid var(--c-line); }
+.process-steps li {
+  display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; row-gap: 0.25rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--c-line);
+}
+.step-num { grid-row: span 2; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; color: var(--c-red); padding-top: 0.2rem; }
+.process-steps b { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; }
+.process-steps li > span:last-child { color: var(--c-muted); font-size: 0.92rem; }
+
+/* Pricing */
+.pricing {
+  display: grid; gap: 1.5rem; align-items: end;
+  margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.75rem, 4vw, 3rem);
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius);
+  border-left: 3px solid var(--c-red);
+}
+.pricing-amount {
+  margin-top: 0.5rem;
+  font-family: var(--f-display); text-transform: uppercase; line-height: 0.95;
+  font-size: clamp(2.8rem, 1.8rem + 4vw, 5rem);
+}
+.pricing-amount small { display: block; font-family: var(--f-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.16em; color: var(--c-muted); margin-bottom: 0.35rem; }
+.pricing-detail p { color: var(--c-muted); max-width: 34rem; }
+.pricing-detail strong { color: var(--c-text); font-weight: 600; }
+.pricing-detail .btn { margin-top: 1.5rem; }
+
+
 /* ---------- 9. Footer ---------- */
 .site-footer { border-top: 1px solid var(--c-line); padding-block: 3.5rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem; }
@@ -575,6 +645,7 @@ ul { list-style: none; }
 
 /* ---------- 10. Responsive: larger screens ---------- */
 @media (min-width: 600px) {
+  .services-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .skill-list { grid-template-columns: 1fr 1fr; }
   .gallery { --gap-x: 1.25rem; --gap-y: 2rem; }
   .eyebrow { font-size: 0.75rem; letter-spacing: 0.28em; }
@@ -603,6 +674,19 @@ ul { list-style: none; }
   .nav-cta { min-height: 42px; padding: 0.65rem 1.2rem; font-size: 0.72rem; }
 
   .section-head { grid-template-columns: 1fr auto; }
+
+  .services-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service { min-height: 21rem; }
+
+  .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 0; gap: 1.5rem; }
+  .process-steps li {
+    display: flex; flex-direction: column; gap: 0.6rem;
+    padding: 1.5rem 0 0; border-bottom: 0; border-top: 1px solid var(--c-line); position: relative;
+  }
+  .process-steps li::before {                   /* red marker on the line */
+    content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; background: var(--c-red);
+  }
+  .pricing { grid-template-columns: auto 1fr; gap: 4rem; }
 
   .about-grid { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
   .portrait { position: sticky; top: calc(var(--header-h) + 2rem); }

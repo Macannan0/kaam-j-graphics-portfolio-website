@@ -96,13 +96,24 @@
       escapeHTML(label) + "<sup>" + String(n).padStart(2, "0") + "</sup></button>"
   ).join("");
 
+  function setFilter(key) {
+    if (!filters.querySelector('[data-filter="' + key + '"]')) key = "all";
+    if (key === activeFilter) return;
+    activeFilter = key;
+    showAll = false;
+    filters.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === key)));
+    render();
+  }
+
   filters.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");
-    if (!btn || btn.dataset.filter === activeFilter) return;
-    activeFilter = btn.dataset.filter;
-    showAll = false;
-    filters.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    render();
+    if (btn) setFilter(btn.dataset.filter);
+  });
+
+  // "See examples" links in Services open the portfolio on the matching category
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-show-filter]");
+    if (link) setFilter(link.dataset.showFilter);
   });
 
   // Append the remaining designs (already-visible ones stay put, no flicker)
