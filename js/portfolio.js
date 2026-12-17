@@ -1,0 +1,229 @@
+/* =============================================================
+   KAAM-J GRAPHICS: portfolio gallery
+   Builds the gallery from js/projects.js, then handles:
+   1. Image sources (responsive sizes)
+   2. Category filters
+   3. "Show all" button (tutorial's "See more", made functional)
+   4. Lightbox viewer: arrows, keyboard, swipe
+   ============================================================= */
+
+(function () {
+  "use strict";
+
+  const PROJECTS   = window.PROJECTS || [];
+  const CATEGORIES = window.CATEGORIES || {};
+  const INITIAL    = 12;                       // designs shown before "Show all"
+
+  /* ---------- 1. Image sources ----------
+     Projects with `file` have three prepared sizes; the browser picks
+     the smallest one that still looks sharp on the visitor's screen.  */
+  const DIR = "assets/images/portfolio/";
+  function imageFor(p) {
+    if (p.file) {
+      return {
+        src: DIR + p.file + "-900.webp",
+        srcset: DIR + p.file + "-480.webp 480w, " + DIR + p.file + "-900.webp 900w, " +
+                DIR + p.file + ".webp " + p.width + "w",
+        full: DIR + p.file + ".webp"
+      };
+    }
+    return { src: p.image, srcset: "", full: p.image };
+  }
+  window.kjImageFor = imageFor;                // shared with main.js (hero showcase)
+
+  const gallery  = document.getElementById("gallery");
+  const filters  = document.getElementById("filters");
+  const moreBtn  = document.getElementById("gallery-more");
+  if (!gallery || !PROJECTS.length) return;
+
+  let activeFilter = "all";
+  let showAll = false;
+  let visible = [];                            // projects currently shown, in order
+
+  const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  /* ---------- Build one gallery card ---------- */
+  function card(p, i, n) {
+    const img = imageFor(p);
+    const li = document.createElement("li");
+    li.className = "gallery-item";
+    li.style.setProperty("--i", n);
+    li.innerHTML =
+      '<button class="work" type="button" data-index="' + i + '">' +
+        '<span class="work-media">' +
+          '<img src="' + img.src + '"' +
+            (img.srcset ? ' srcset="' + img.srcset + '" sizes="(min-width: 960px) 30vw, (min-width: 600px) 45vw, 50vw"' : "") +
+            ' width="' + p.width + '" height="' + p.height + '"' +
+            ' alt="' + escapeAttr(p.title + ", " + (p.type || "design")) + '" loading="lazy" decoding="async">' +
+          '<span class="work-layer" aria-hidden="true"><span>View project</span>' + arrowIcon + "</span>" +
+        "</span>" +
+        '<span class="work-caption">' +
+          '<span class="work-type">' + escapeHTML(CATEGORIES[p.category] || p.type || "") + "</span>" +
+          '<span class="work-title">' + escapeHTML(p.title) + "</span>" +
+        "</span>" +
+      "</button>";
+    return li;
+  }
+
+  /* ---------- 2 & 3. Render with current filter / limit ---------- */
+  function render() {
+    const matches = PROJECTS
+      .map((p, i) => ({ p, i }))
+      .filter(({ p }) => activeFilter === "all" || p.category === activeFilter);
+
+    const shown = showAll ? matches : matches.slice(0, INITIAL);
+    visible = matches.map(({ i }) => i);       // viewer can browse every match
+
+    if (ro) ro.disconnect();                   // stop watching the old cards
+    gallery.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    shown.forEach(({ p, i }, n) => frag.appendChild(card(p, i, n % INITIAL)));
+    gallery.appendChild(frag);
+
+    layout();
+    const hidden = matches.length - shown.length;
+    moreBtn.hidden = hidden <= 0;
+    moreBtn.textContent = "Show all " + matches.length + " designs";
+  }
+
+  // Filter buttons: "All" plus every category that has at least one design
+  const counts = PROJECTS.reduce((acc, p) => ((acc[p.category] = (acc[p.category] || 0) + 1), acc), {});
+  const filterList = [["all", "All", PROJECTS.length]].concat(
+    Object.keys(CATEGORIES).filter((k) => counts[k]).map((k) => [k, CATEGORIES[k], counts[k]])
+  );
+  filters.innerHTML = filterList.map(([key, label, n]) =>
+    '<button class="filter-btn" type="button" data-filter="' + key + '" aria-pressed="' + (key === "all") + '">' +
+      escapeHTML(label) + "<sup>" + String(n).padStart(2, "0") + "</sup></button>"
+  ).join("");
+
+  filters.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn || btn.dataset.filter === activeFilter) return;
+    activeFilter = btn.dataset.filter;
+    showAll = false;
+    filters.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+
+  // Append the remaining designs (already-visible ones stay put, no flicker)
+  moreBtn.addEventListener("click", () => {
+    showAll = true;
+    const firstNew = gallery.children.length;
+    const frag = document.createDocumentFragment();
+    visible.slice(firstNew).forEach((i, n) => frag.appendChild(card(PROJECTS[i], i, n)));
+    gallery.appendChild(frag);
+    layout();
+    moreBtn.hidden = true;
+    const target = gallery.children[firstNew];
+    if (target) target.querySelector(".work").focus({ preventScroll: true });
+  });
+
+  /* Masonry sizing: each card spans enough 4px grid rows to fit its
+     image + caption. Recalculated whenever a card changes size.      */
+  const ROW = 4;
+  function sizeItem(li) {
+    const inner = li.firstElementChild;
+    const gapY = parseFloat(getComputedStyle(gallery).getPropertyValue("--gap-y")) * 16 || 24;
+    li.style.setProperty("--span", Math.ceil((inner.getBoundingClientRect().height + gapY) / ROW));
+  }
+  const ro = "ResizeObserver" in window
+    ? new ResizeObserver((entries) => entries.forEach((e) => sizeItem(e.target.parentElement)))
+    : null;
+  function layout() {
+    [...gallery.children].forEach((li) => {
+      sizeItem(li);
+      if (ro) ro.observe(li.firstElementChild);
+    });
+  }
+  window.addEventListener("resize", layout);
+
+  render();
+
+
+  /* ---------- 4. Lightbox viewer ---------- */
+  const lb      = document.getElementById("lightbox");
+  const lbImg   = document.getElementById("lb-img");
+  const lbTitle = document.getElementById("lb-title");
+  const lbMeta  = document.getElementById("lb-meta");
+  const lbDesc  = document.getElementById("lb-desc");
+  const lbCount = document.getElementById("lb-count");
+  let pos = 0;                                 // position inside `visible`
+  let opener = null;
+
+  function show(newPos) {
+    pos = (newPos + visible.length) % visible.length;   // wraps around
+    const p = PROJECTS[visible[pos]];
+    const img = imageFor(p);
+
+    lbImg.classList.add("is-loading");
+    lbImg.onload = () => lbImg.classList.remove("is-loading");
+    lbImg.width = p.width;
+    lbImg.height = p.height;
+    lbImg.src = img.full;
+    lbImg.alt = p.title;
+
+    lbTitle.textContent = p.title;
+    lbMeta.textContent = p.type || CATEGORIES[p.category] || "";
+    lbDesc.textContent = p.description || "";
+    lbDesc.hidden = !p.description;
+    lbCount.textContent = String(pos + 1).padStart(2, "0") + " / " + String(visible.length).padStart(2, "0");
+
+    // Preload neighbours so next/previous feel instant
+    [pos + 1, pos - 1].forEach((k) => {
+      const n = PROJECTS[visible[(k + visible.length) % visible.length]];
+      new Image().src = imageFor(n).full;
+    });
+  }
+
+  function open(projectIndex, trigger) {
+    opener = trigger;
+    show(visible.indexOf(projectIndex));
+    if (typeof lb.showModal === "function") lb.showModal();
+    else lb.setAttribute("open", "");
+    document.body.classList.add("nav-open");   // lock page scroll
+  }
+
+  function close() {
+    if (lb.open) lb.close();
+  }
+
+  lb.addEventListener("close", () => {
+    document.body.classList.remove("nav-open");
+    if (opener) opener.focus({ preventScroll: true });
+  });
+
+  gallery.addEventListener("click", (e) => {
+    const btn = e.target.closest(".work");
+    if (btn) open(Number(btn.dataset.index), btn);
+  });
+
+  document.getElementById("lb-prev").addEventListener("click", () => show(pos - 1));
+  document.getElementById("lb-next").addEventListener("click", () => show(pos + 1));
+  document.getElementById("lb-close").addEventListener("click", close);
+
+  // Click on the dark area around the image closes the viewer
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-stage")) close(); });
+
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(pos + 1); }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); show(pos - 1); }
+  });
+
+  // Swipe left / right on touch screens
+  let startX = null, startY = 0;
+  lb.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(pos + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+
+  /* ---------- helpers ---------- */
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function escapeAttr(s) { return escapeHTML(s); }
+})();

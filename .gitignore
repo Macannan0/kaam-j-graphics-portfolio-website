@@ -1,0 +1,24 @@
+# Private working files: kept on the computer, never uploaded
+#   originals/  full-resolution design files (the site uses the web versions)
+#   previews/   review screenshots
+#   tutorial transcript (third-party content)
+_private/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# Installed packages and build output
+node_modules/
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Stray screenshot folder from local testing
+/previews/
