@@ -158,12 +158,13 @@
   const lbMeta  = document.getElementById("lb-meta");
   const lbDesc  = document.getElementById("lb-desc");
   const lbCount = document.getElementById("lb-count");
-  let pos = 0;                                 // position inside `visible`
+  let pos = 0;                                 // position inside `viewList`
+  let viewList = [];                           // designs the viewer browses through
   let opener = null;
 
   function show(newPos) {
-    pos = (newPos + visible.length) % visible.length;   // wraps around
-    const p = PROJECTS[visible[pos]];
+    pos = (newPos + viewList.length) % viewList.length;  // wraps around
+    const p = PROJECTS[viewList[pos]];
     const img = imageFor(p);
 
     lbImg.classList.add("is-loading");
@@ -177,18 +178,20 @@
     lbMeta.textContent = p.type || CATEGORIES[p.category] || "";
     lbDesc.textContent = p.description || "";
     lbDesc.hidden = !p.description;
-    lbCount.textContent = String(pos + 1).padStart(2, "0") + " / " + String(visible.length).padStart(2, "0");
+    lbCount.textContent = String(pos + 1).padStart(2, "0") + " / " + String(viewList.length).padStart(2, "0");
 
     // Preload neighbours so next/previous feel instant
     [pos + 1, pos - 1].forEach((k) => {
-      const n = PROJECTS[visible[(k + visible.length) % visible.length]];
+      const n = PROJECTS[viewList[(k + viewList.length) % viewList.length]];
       new Image().src = imageFor(n).full;
     });
   }
 
-  function open(projectIndex, trigger) {
+  // list = which designs the viewer can browse (default: the gallery's current filter)
+  function open(projectIndex, trigger, list) {
     opener = trigger;
-    show(visible.indexOf(projectIndex));
+    viewList = (list || visible).slice();
+    show(Math.max(0, viewList.indexOf(projectIndex)));
     if (typeof lb.showModal === "function") lb.showModal();
     else lb.setAttribute("open", "");
     document.body.classList.add("nav-open");   // lock page scroll
@@ -229,6 +232,28 @@
     const dy = e.changedTouches[0].clientY - startY;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(pos + (dx < 0 ? 1 : -1));
     startX = null;
+  });
+
+
+  /* ---------- 5. Pricing previews ----------
+     Fills each .tier-previews[data-previews="file,file,..."] with
+     thumbnails; clicking one opens the viewer on that tier's designs. */
+  document.querySelectorAll(".tier-previews[data-previews]").forEach((strip) => {
+    const list = strip.dataset.previews.split(",")
+      .map((f) => PROJECTS.findIndex((p) => p.file === f.trim()))
+      .filter((i) => i >= 0);
+    strip.style.gridTemplateColumns = list.map((i) => (PROJECTS[i].width / PROJECTS[i].height).toFixed(3) + "fr").join(" ");
+    list.forEach((i) => {
+      const p = PROJECTS[i];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tier-thumb";
+      btn.setAttribute("aria-label", "View " + p.title);
+      btn.innerHTML = '<img src="' + imageFor(p).src.replace("-900.webp", "-480.webp") + '" alt="" ' +
+        'width="' + p.width + '" height="' + p.height + '" loading="lazy" decoding="async">';
+      btn.addEventListener("click", () => open(i, btn, list));
+      strip.appendChild(btn);
+    });
   });
 
 

@@ -619,22 +619,49 @@ ul { list-style: none; }
 .process-steps b { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; }
 .process-steps li > span:last-child { color: var(--c-muted); font-size: 0.92rem; }
 
-/* Pricing */
-.pricing {
-  display: grid; gap: 1.5rem; align-items: end;
-  margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.75rem, 4vw, 3rem);
+/* Pricing tiers, each with real design previews */
+.pricing { margin-top: clamp(4rem, 8vw, 6rem); }
+.tiers { list-style: none; display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.tier {
+  display: flex; flex-direction: column;
+  padding: 1.25rem 1.25rem 1.75rem;
   background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius);
-  border-left: 3px solid var(--c-red);
 }
-.pricing-amount {
-  margin-top: 0.5rem;
-  font-family: var(--f-display); text-transform: uppercase; line-height: 0.95;
-  font-size: clamp(2.8rem, 1.8rem + 4vw, 5rem);
+.tier-featured { border-top: 2px solid var(--c-red); }
+
+/* Preview strip: designs at their natural shape, never cropped.
+   JS sizes each column by the design's proportions so all share one height. */
+.tier-previews { display: grid; gap: 0.5rem; align-items: start; margin-bottom: 1.5rem; }
+.tier-thumb {
+  display: block; border-radius: 3px; overflow: hidden; background: var(--c-surface-2);
+  transition: transform var(--dur) var(--ease);
 }
-.pricing-amount small { display: block; font-family: var(--f-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.16em; color: var(--c-muted); margin-bottom: 0.35rem; }
-.pricing-detail p { color: var(--c-muted); max-width: 34rem; }
-.pricing-detail strong { color: var(--c-text); font-weight: 600; }
-.pricing-detail .btn { margin-top: 1.5rem; }
+.tier-thumb img { width: 100%; height: auto; }
+.tier-thumb:hover, .tier-thumb:focus-visible { transform: translateY(-4px); }
+
+.tier-name, .notes dt {
+  font-size: 0.68rem; font-weight: 600; font-stretch: 112%;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-muted);
+}
+.tier-price {
+  margin-top: 0.4rem;
+  font-family: var(--f-display); text-transform: uppercase; line-height: 1;
+  font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+}
+.tier-text { margin-top: 0.8rem; color: var(--c-muted); font-size: 0.95rem; }
+.tier-list { list-style: none; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--c-line); display: grid; gap: 0.55rem; font-size: 0.9rem; }
+.tier-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.tier-list svg { width: 16px; height: 16px; flex: none; margin-top: 0.2rem; stroke: var(--c-red); fill: none; stroke-width: 2.2; }
+
+.notes { display: grid; gap: 0 2rem; margin-top: 2.5rem; border-top: 1px solid var(--c-line); }
+.notes > div { padding: 1.1rem 0; border-bottom: 1px solid var(--c-line); }
+.notes dd { margin-top: 0.35rem; color: var(--c-muted); font-size: 0.92rem; }
+
+.pricing-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.pricing-cta p { font-size: var(--fs-md); max-width: 32rem; }
 
 
 /* ---------- 9. Footer ---------- */
@@ -686,7 +713,8 @@ ul { list-style: none; }
   .process-steps li::before {                   /* red marker on the line */
     content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; background: var(--c-red);
   }
-  .pricing { grid-template-columns: auto 1fr; gap: 4rem; }
+  .tiers { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .notes { grid-template-columns: 1fr 1fr; }
 
   .about-grid { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
   .portrait { position: sticky; top: calc(var(--header-h) + 2rem); }

@@ -314,15 +314,62 @@
           </ol>
         </div>
 
-        <!-- Pricing: edit the amounts here -->
-        <div class="pricing">
-          <div class="pricing-main">
-            <p class="pricing-label">Flyer designs</p>
-            <p class="pricing-amount"><small>From</small> GHS&nbsp;150</p>
-          </div>
-          <div class="pricing-detail">
-            <p>Standard flyers range from <strong>GHS&nbsp;150 to GHS&nbsp;250</strong>, depending on complexity and requirements.
-               Specialised designs are quoted per project, and urgent jobs may attract an additional charge.</p>
+        <!-- =========================================================
+             PRICING
+             Edit the amounts and text here. data-previews lists which
+             designs appear above each price: use the `file` names from
+             js/projects.js, separated by commas.
+             ========================================================= -->
+        <div class="pricing" id="pricing">
+          <h3 class="process-title">Pricing</h3>
+
+          <ul class="tiers">
+            <li class="tier tier-featured">
+              <div class="tier-previews" data-previews="bible-study-reflecting-christ,worship-day,revival-friday" aria-label="Examples of standard flyers"></div>
+              <p class="tier-name">Standard flyer</p>
+              <p class="tier-price">GHS&nbsp;150&ndash;250</p>
+              <p class="tier-text">Your text, photos and logos arranged into a polished flyer. Ideal for programmes, meetings and announcements.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Two revision rounds included</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Delivered as JPEG or PNG (PDF on request)</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Delivery date agreed before work starts</li>
+              </ul>
+            </li>
+
+            <li class="tier">
+              <div class="tier-previews" data-previews="gents-and-ladies-hub,graduate-with-us,christ-crusade" aria-label="Examples of complex designs"></div>
+              <p class="tier-name">Complex design</p>
+              <p class="tier-price">Quoted per project</p>
+              <p class="tier-text">For extensive photo manipulation, multiple background removals, custom illustration or elaborate compositions.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Priced above the standard range</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Two revision rounds included</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quote agreed before work starts</li>
+              </ul>
+            </li>
+
+            <li class="tier">
+              <div class="tier-previews" data-previews="photo-shoot-session,repairnear-app,glorious-birthday" aria-label="Examples of other designs"></div>
+              <p class="tier-name">Other designs</p>
+              <p class="tier-price">Quoted separately</p>
+              <p class="tier-text">Social media graphics, promotional adverts, celebration designs, banners and more.</p>
+              <ul class="tier-list">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Tell me what you need for a quote</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Two revision rounds included</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Same clear process as every project</li>
+              </ul>
+            </li>
+          </ul>
+
+          <dl class="notes">
+            <div><dt>Urgent jobs</dt><dd>Needed within 24 hours? Add 25% to the fee (minimum GHS&nbsp;50), subject to availability.</dd></div>
+            <div><dt>Extra sizes</dt><dd>Additional formats, such as a WhatsApp Status version, are charged separately unless agreed upfront.</dd></div>
+            <div><dt>Editable files</dt><dd>Source files (PSD) are not included by default and can be requested for an extra fee.</dd></div>
+            <div><dt>Payment</dt><dd>Mobile Money, bank transfer or cash. 50% deposit to start, balance before final files.</dd></div>
+          </dl>
+
+          <div class="pricing-cta">
+            <p>Not sure which option fits? Send your brief and I'll give you a clear quote.</p>
             <a class="btn btn-primary" href="#contact">Request a quote</a>
           </div>
         </div>
