@@ -324,10 +324,17 @@ ul { list-style: none; }
   transition: color var(--dur) var(--ease);
 }
 .initial:nth-child(1) b, .initial:nth-child(2) b, .initial:last-child b { color: var(--c-red); }
+/* The M as drawn in the logo: its right half starts lower, and the blue
+   block sits in that space, level with the top of the letters ("Mi").
+   Proportions measured from logo.png and scaled to the Anton M (em units). */
 .initial:nth-child(4) b { position: relative; }
-.initial:nth-child(4) b::after {               /* the blue square from the logo, above the M */
-  content: ""; position: absolute; right: 0.02em; top: -0.16em;
-  width: 0.22em; height: 0.1em; background: var(--c-blue);
+.initial:nth-child(4) b::before {               /* trims the top of the right half */
+  content: ""; position: absolute; top: -0.04em; left: 0.425em;
+  width: 0.4em; height: 0.191em; background: var(--c-bg);
+}
+.initial:nth-child(4) b::after {                /* the blue block */
+  content: ""; position: absolute; top: -0.025em; left: 0.425em;
+  width: 0.28em; height: 0.127em; background: var(--c-blue);
 }
 .initial-dash {
   align-self: flex-start; flex: 0 0 auto;
