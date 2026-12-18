@@ -40,8 +40,18 @@ assets/
 
 ## Status
 
-Done: header and navigation, hero, About, Portfolio, Services.
-In progress: Contact (with enquiry form), Footer.
+Done: header and navigation, hero, About, Portfolio, Services (with pricing), Contact, Footer.
+Next: polish, performance and accessibility pass, then deployment.
+
+## Changing contact details
+
+- Contact links (WhatsApp, email, Instagram, Pinterest, LinkedIn) are in `index.html`,
+  in the Contact section and again in the footer.
+- The enquiry form sends to the WhatsApp number and email set at the top of
+  section 7 in `js/main.js`. The WhatsApp number is written as 233 (Ghana) followed
+  by the number without its first 0.
+- The form stores nothing and needs no server: it opens WhatsApp or the visitor's
+  email app with their brief written out, and they tap Send there.
 
 ## Credits
 

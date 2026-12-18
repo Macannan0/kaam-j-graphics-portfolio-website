@@ -6,6 +6,7 @@
    4. Highlight the nav link for the section in view
    5. Hero showcase (featured designs or placeholders)
    6. About tabs
+   7. Enquiry form (WhatsApp / email)
    ============================================================= */
 
 (function () {
@@ -150,4 +151,78 @@
       selectTab(tabs[(next + tabs.length) % tabs.length], true);
     });
   });
+  /* ---------- 7. Enquiry form ----------
+     No server needed: the form checks the fields, then opens WhatsApp
+     (or the visitor's email app) with the brief written out, ready to
+     send. Nothing leaves the visitor's device until they tap Send there.
+     To change the number or email address, edit the two lines below.   */
+  const WHATSAPP = "233534701148";            // Ghana code 233 + number without the first 0
+  const EMAIL    = "akpahmichael145@gmail.com";
+
+  const form = document.getElementById("enquiry");
+  if (form) {
+    const el = (id) => document.getElementById(id);
+    const required = ["f-name", "f-type", "f-brief"];
+    const dateInput = el("f-date");
+
+    // Deadlines can't be in the past (local date, not UTC)
+    const now = new Date();
+    dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    const setError = (id, show) => {
+      el(id).setAttribute("aria-invalid", String(show));
+      el(id + "-err").hidden = !show;
+      if (show) el(id).setAttribute("aria-describedby", id + "-err");
+      else el(id).removeAttribute("aria-describedby");
+    };
+    required.forEach((id) => el(id).addEventListener("input", () => {
+      if (el(id).value.trim()) setError(id, false);
+    }));
+    el("f-type").addEventListener("change", () => { if (el("f-type").value) setError("f-type", false); });
+
+    const niceDate = (value) => {
+      if (!value) return "";
+      const [y, m, d] = value.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("en-GB",
+        { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let firstBad = null;
+      required.forEach((id) => {
+        const bad = !el(id).value.trim();
+        setError(id, bad);
+        if (bad && !firstBad) firstBad = el(id);
+      });
+      if (firstBad) { firstBad.focus(); return; }
+
+      const name   = el("f-name").value.trim();
+      const type   = el("f-type").value;
+      const date   = niceDate(dateInput.value);
+      const urgent = el("f-urgent").checked;
+      const brief  = el("f-brief").value.trim();
+
+      const lines = [
+        "Hello KAAM-J GRAPHICS, I'd like to start a project.",
+        "",
+        "Name: " + name,
+        "Design type: " + type,
+      ];
+      if (date) lines.push("Needed by: " + date);
+      if (urgent) lines.push("Urgent: yes, within 24 hours");
+      lines.push("", "Brief:", brief, "", "(Sent from the KAAM-J GRAPHICS website)");
+      const text = lines.join("\n");
+
+      const via = e.submitter && e.submitter.dataset.send === "email" ? "email" : "whatsapp";
+      if (via === "email") {
+        const subject = "Project enquiry: " + type + " (" + name + ")";
+        window.location.href = "mailto:" + EMAIL +
+          "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      } else {
+        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      }
+    });
+  }
+
 })();
