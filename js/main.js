@@ -7,6 +7,8 @@
    5. Hero showcase (featured designs or placeholders)
    6. About tabs
    7. Enquiry form (WhatsApp / email)
+   8. Photo collage (deal-in, photo swaps, tilt)
+   9. Scroll reveal
    ============================================================= */
 
 (function () {
@@ -223,6 +225,177 @@
         window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
       }
     });
+  }
+
+  /* ---------- 8. Photo collage ----------
+     - Photos are "dealt" onto the page when the collage scrolls into view.
+     - Every few seconds one frame swaps to another photo behind a red wipe.
+     - On a computer, a photo tilts toward the mouse.
+     Swaps pause while the mouse is over the collage, while it is off screen,
+     and when the visitor prefers reduced motion.
+     To add a photo: save it in assets/images/profile/ (name.webp at 900px wide
+     and name-480.webp at 480px), then add a line below. "focus" is where the
+     face is, as fractions of the photo's width and height (0.5 = middle).   */
+  const PHOTOS = [
+    { file: "michael-stairs",      focus: [0.40, 0.40], alt: "Michael smiling by a staircase, in a beige polo with a lanyard and a bag on one shoulder" },
+    { file: "michael-steps",       focus: [0.48, 0.33], alt: "Michael sitting on concrete steps, smiling" },
+    { file: "michael-hackathon",   focus: [0.48, 0.35], alt: "Michael in a SecureAI Hackathon T-shirt in a sunny corridor" },
+    { file: "michael-campus",      focus: [0.43, 0.33], alt: "Michael standing outdoors on campus in a white jersey" },
+    { file: "michael-thumbs-up",   focus: [0.58, 0.29], alt: "Michael giving a thumbs up in a bright patterned shirt" },
+    { file: "michael-lab",         focus: [0.43, 0.57], alt: "Michael standing in front of the KNUST Multipurpose Laboratory building" },
+    { file: "michael-pensa",       focus: [0.43, 0.29], alt: "Michael smiling with hands clasped, in a bright patterned shirt" },
+    { file: "michael-pensa-side",  focus: [0.39, 0.17], alt: "Michael looking off to the side, in a bright patterned shirt" },
+    { file: "michael-pensa-smile", focus: [0.47, 0.14], alt: "Michael standing on a stone platform, in a bright patterned shirt" },
+  ];
+  const collage = document.querySelector(".collage");
+  if (collage) {
+    const DIR = "assets/images/profile/";
+    const grid = collage.querySelector(".collage-grid");
+    const tiles = [...grid.querySelectorAll(".ph")];
+    const byFile = Object.fromEntries(PHOTOS.map((p) => [p.file, p]));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const motionOn = document.documentElement.classList.contains("motion");
+
+    // Frame each photo so the face sits about 40% down the tile, whatever its shape
+    const place = (img) => {
+      const photo = byFile[img.dataset.photo];
+      const w = img.parentElement.clientWidth, h = img.parentElement.clientHeight;
+      if (!photo || !w || !h) return;
+      const scale = Math.max(w / 3, h / 4);              // all photos are 3:4
+      const dw = 3 * scale, dh = 4 * scale;
+      const fit = (v, min) => Math.min(0, Math.max(min, v));
+      const x = fit(w / 2 - photo.focus[0] * dw, w - dw);
+      const y = fit(h * 0.4 - photo.focus[1] * dh, h - dh);
+      img.style.objectPosition = x.toFixed(1) + "px " + y.toFixed(1) + "px";
+    };
+    tiles.forEach((tile) => {
+      const img = tile.querySelector("img");
+      const m = img.getAttribute("src").match(/([\w-]+?)(?:-480)?\.webp$/);
+      tile.dataset.photo = img.dataset.photo = m ? m[1] : "";
+    });
+    const placeAll = () => grid.querySelectorAll("img").forEach(place);
+    placeAll();
+    if ("ResizeObserver" in window) new ResizeObserver(placeAll).observe(grid);
+
+    // Photos waiting their turn (not currently on screen)
+    const queue = PHOTOS.map((p) => p.file).filter((f) => !tiles.some((t) => t.dataset.photo === f));
+    const order = [2, 4, 1, 3, 0];                        // which frame changes next
+    let step = 0, busy = false, hovering = false, onScreen = false;
+
+    async function swap(tile, photo) {
+      busy = true;
+      const old = tile.querySelector("img");
+      const img = new Image();
+      img.srcset = DIR + photo.file + "-480.webp 480w, " + DIR + photo.file + ".webp 900w";
+      img.sizes = old.sizes;
+      img.src = DIR + photo.file + "-480.webp";
+      img.alt = photo.alt;
+      img.width = 900; img.height = 1200;
+      img.className = "ph-next";
+      img.dataset.photo = photo.file;
+      try { await img.decode(); } catch (e) { /* show it anyway */ }
+      tile.appendChild(img);
+      place(img);
+
+      const vertical = Math.random() < 0.5;
+      const wipe = document.createElement("span");
+      wipe.className = "ph-wipe " + (vertical ? "is-y" : "is-x");
+      tile.appendChild(wipe);
+      const w = tile.clientWidth, h = tile.clientHeight;
+      const timing = { duration: 1100, easing: "cubic-bezier(0.77, 0, 0.18, 1)" };
+
+      const reveal = img.animate([
+        { clipPath: vertical ? "inset(100% 0 0 0)" : "inset(0 100% 0 0)", transform: "scale(1.15)" },
+        { clipPath: "inset(0 0 0 0)", transform: "scale(1)" },
+      ], timing);
+      wipe.animate(vertical
+        ? [{ transform: "translateY(0)" }, { transform: "translateY(" + (-h) + "px)" }]
+        : [{ transform: "translateX(-6px)" }, { transform: "translateX(" + w + "px)" }], timing);
+      old.animate([
+        { transform: "scale(1)", filter: "brightness(1)" },
+        { transform: "scale(1.08)", filter: "brightness(0.55)" },
+      ], timing);
+
+      try { await reveal.finished; } catch (e) { /* cancelled */ }
+      old.remove();
+      wipe.remove();
+      img.className = "";
+      queue.push(tile.dataset.photo);
+      tile.dataset.photo = photo.file;
+      busy = false;
+    }
+
+    if (motionOn) {
+      setInterval(() => {
+        if (busy || hovering || !onScreen || document.hidden || reduce.matches || !queue.length) return;
+        if (!collage.classList.contains("is-settled")) return;
+        swap(tiles[order[step++ % order.length]], byFile[queue.shift()]);
+      }, 3400);
+
+      // Deal the photos in when the collage first appears; track whether it's on screen
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            onScreen = entry.isIntersecting;
+            if (onScreen && !collage.classList.contains("is-dealt")) {
+              collage.classList.add("is-dealt");
+              setTimeout(() => collage.classList.add("is-settled"), 1800);
+            }
+          });
+        }, { threshold: 0.2 }).observe(collage);
+      } else {
+        collage.classList.add("is-dealt", "is-settled");
+        onScreen = true;
+      }
+
+      // Tilt toward the mouse (computers only)
+      grid.addEventListener("pointerenter", () => { hovering = true; });
+      grid.addEventListener("pointerleave", () => { hovering = false; });
+      tiles.forEach((tile) => {
+        tile.addEventListener("pointermove", (e) => {
+          if (!finePointer.matches || reduce.matches || !collage.classList.contains("is-settled")) return;
+          const r = tile.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          tile.style.transform = "perspective(800px) rotateY(" + (px * 10).toFixed(2) + "deg) rotateX(" + (-py * 10).toFixed(2) + "deg) scale(1.02)";
+        });
+        tile.addEventListener("pointerleave", () => { tile.style.transform = ""; });
+      });
+    }
+  }
+
+
+  /* ---------- 9. Scroll reveal ----------
+     Sections fade up as they enter the screen, in a quick cascade.
+     Off when the visitor prefers reduced motion (no "motion" class).  */
+  if (document.documentElement.classList.contains("motion") && "IntersectionObserver" in window) {
+    const targets = document.querySelectorAll([
+      ".section-label", ".section-title", ".section-intro", ".initial",
+      ".about-body > *", "#filters", "#gallery",
+      ".service", ".process-title", ".process-steps li", ".tier", ".notes > div", ".pricing-cta",
+      ".contact-lead", ".contact-list li", ".contact-place", ".enquiry", ".footer-top > *",
+    ].join(","));
+    targets.forEach((el) => el.setAttribute("data-reveal", ""));
+
+    const revealer = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        revealer.unobserve(el);
+        const delay = Math.min(i++, 6) * 90;
+        el.style.setProperty("--rd", delay + "ms");
+        el.classList.add("is-revealed");
+        // Hand the element back to its own styles once it has arrived
+        setTimeout(() => {
+          el.removeAttribute("data-reveal");
+          el.classList.remove("is-revealed");
+          el.style.removeProperty("--rd");
+        }, 1100 + delay);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    targets.forEach((el) => revealer.observe(el));
   }
 
 })();

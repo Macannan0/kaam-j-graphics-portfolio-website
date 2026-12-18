@@ -42,6 +42,8 @@
   --c-muted:     #9a968f;   /* secondary text */
   --c-red:       #fe100e;   /* brand accent: use sparingly */
   --c-red-dark:  #d40b09;
+  --c-red-btn:   #e5100d;   /* buttons: a touch deeper so white text passes contrast (4.7:1) */
+  --c-faint:     #85817a;   /* small labels: lightest grey that still reads clearly */
   --c-blue:      #0019fd;   /* signature square only */
 
   /* Typography */
@@ -139,7 +141,7 @@ ul { list-style: none; }
               color var(--dur) var(--ease),
               border-color var(--dur) var(--ease);
 }
-.btn-primary { background: var(--c-red); color: #fff; }
+.btn-primary { background: var(--c-red-btn); color: #fff; }
 .btn-primary:hover { background: var(--c-red-dark); }
 .btn-outline { border-color: #4a4a4a; color: var(--c-text); }
 .btn-outline:hover { border-color: var(--c-text); background: var(--c-text); color: var(--c-bg); }
@@ -281,7 +283,7 @@ ul { list-style: none; }
   display: grid; place-content: center; text-align: center; gap: 0.4rem;
   border: 1px dashed #333; border-radius: var(--radius);
   background: var(--c-surface);
-  color: #555; font-size: 0.65rem; font-stretch: 125%;
+  color: var(--c-faint); font-size: 0.65rem; font-stretch: 125%;
   letter-spacing: 0.24em; text-transform: uppercase;
 }
 
@@ -297,7 +299,7 @@ ul { list-style: none; }
 }
 .placeholder-note {
   margin-top: 2rem; padding: 1.25rem 1.5rem;
-  border: 1px dashed #333; color: #666; font-size: var(--fs-sm);
+  border: 1px dashed #333; color: var(--c-faint); font-size: var(--fs-sm);
 }
 
 
@@ -357,9 +359,10 @@ ul { list-style: none; }
   aspect-ratio: 5 / 6;
 }
 .ph {
-  position: relative; overflow: hidden; min-height: 0;
+  position: relative; z-index: 0; overflow: hidden; min-height: 0;
   border-radius: var(--radius); background: var(--c-surface);
 }
+.ph:hover { z-index: 1; }
 .ph img {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform 1.2s var(--ease);
@@ -371,7 +374,7 @@ ul { list-style: none; }
 .ph-d { grid-area: d; }  .ph-d img { object-position: 50% 40%; }
 .ph-e { grid-area: e; }  .ph-e img { object-position: 50% 36%; }
 .ph-a::before {                                  /* the logo's blue square, as a corner tag */
-  content: ""; position: absolute; z-index: 1; top: 0; left: 0;
+  content: ""; position: absolute; z-index: 3; top: 0; left: 0;
   width: 0.9rem; height: 0.9rem; background: var(--c-blue);
 }
 .collage figcaption {
@@ -394,7 +397,7 @@ ul { list-style: none; }
 .facts > div { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--c-line); }
 .facts dt {
   font-size: 0.62rem; font-weight: 600; font-stretch: 112%;
-  letter-spacing: 0.18em; text-transform: uppercase; color: #6f6c66;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-faint);
 }
 .facts dd { margin-top: 0.3rem; font-size: 0.95rem; }
 
@@ -466,7 +469,7 @@ ul { list-style: none; }
   color: var(--c-muted); white-space: nowrap;
   transition: color var(--dur) var(--ease);
 }
-.filter-btn sup { margin-left: 0.3em; font-size: 0.62rem; color: #666; letter-spacing: 0.05em; }
+.filter-btn sup { margin-left: 0.3em; font-size: 0.62rem; color: var(--c-faint); letter-spacing: 0.05em; }
 .filter-btn::after {
   content: ""; position: absolute; left: 0; bottom: -1.05rem;
   width: 100%; height: 2px; background: var(--c-red);
@@ -553,7 +556,7 @@ ul { list-style: none; }
 }
 .lb-img.is-loading { opacity: 0.25; }
 .lb-panel { padding: 1rem 1.25rem 2rem; max-width: 40rem; width: 100%; margin-inline: auto; }
-.lb-count { font-size: 0.7rem; letter-spacing: 0.2em; color: #666; font-stretch: 112%; }
+.lb-count { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--c-faint); font-stretch: 112%; }
 .lb-meta {
   margin-top: 0.8rem; display: flex; align-items: center; gap: 0.6rem;
   font-size: 0.68rem; font-weight: 600; font-stretch: 112%;
@@ -595,7 +598,7 @@ ul { list-style: none; }
 .service:hover::before { transform: scaleX(1); }
 .service-num {
   font-size: 0.7rem; font-weight: 600; font-stretch: 112%; letter-spacing: 0.18em;
-  color: #6f6c66; transition: color var(--dur) var(--ease);
+  color: var(--c-faint); transition: color var(--dur) var(--ease);
 }
 .service:hover .service-num { color: var(--c-red); }
 .service-title {
@@ -729,7 +732,7 @@ ul { list-style: none; }
 }
 .field input, .field select { height: 3rem; }      /* date inputs otherwise render taller */
 .field textarea { resize: vertical; min-height: 8rem; }
-.field input::placeholder, .field textarea::placeholder { color: #6f6c66; }
+.field input::placeholder, .field textarea::placeholder { color: var(--c-faint); }
 .field input:hover, .field select:hover, .field textarea:hover { border-color: #4a4a4a; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-text); }
 .field [aria-invalid="true"] { border-color: var(--c-red); }
@@ -839,7 +842,52 @@ ul { list-style: none; }
 }
 
 
-/* ---------- 11. Reduced motion: respect user settings ---------- */
+/* ---------- 11. Motion ----------
+   Applies only when <html> has the "motion" class (set in <head> when the
+   visitor hasn't asked for reduced motion). Without it, everything is static. */
+
+/* Hero: lines rise in one after another on load */
+@keyframes enter      { from { opacity: 0; transform: translateY(18px); }   to { opacity: 1; transform: none; } }
+@keyframes enter-line { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+.motion .hero .eyebrow          { animation: enter 0.9s var(--ease) 0.1s both; }
+.motion .hero-title .line       { animation: enter-line 1s var(--ease) both; }
+.motion .hero-title .line:nth-child(1) { animation-delay: 0.2s; }
+.motion .hero-title .line:nth-child(2) { animation-delay: 0.32s; }
+.motion .hero-title .line:nth-child(3) { animation-delay: 0.44s; }
+.motion .hero-intro             { animation: enter 1s var(--ease) 0.6s both; }
+.motion .hero-actions           { animation: enter 1s var(--ease) 0.72s both; }
+.motion .hero-showcase          { animation: fade 1.4s ease 0.3s both; }
+
+/* Scroll reveal: JS marks elements, then reveals them as they enter the screen */
+.motion [data-reveal] { opacity: 0; transform: translateY(28px); }
+.motion [data-reveal].is-revealed {
+  opacity: 1; transform: none;
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--rd, 0ms);
+}
+
+/* Collage, part 1: photos are "dealt" onto the page, tilted, then settle flat */
+.ph-a { --deal: -7deg; --n: 0; }
+.ph-b { --deal:  6deg; --n: 1; }
+.ph-c { --deal: -5deg; --n: 2; }
+.ph-d { --deal:  5deg; --n: 3; }
+.ph-e { --deal: -6deg; --n: 4; }
+.motion .collage .ph { opacity: 0; transform: translateY(2.5rem) rotate(var(--deal)) scale(0.9); }
+.motion .collage.is-dealt .ph {
+  opacity: 1; transform: none;
+  transition: opacity 0.7s ease, transform 1.2s var(--ease);
+  transition-delay: calc(var(--n) * 120ms);
+}
+.motion .collage.is-settled .ph { transition: transform 0.5s var(--ease); transition-delay: 0s; }
+
+/* Collage, part 2: a photo swaps in behind a red wipe bar */
+.ph-next { position: absolute; inset: 0; z-index: 1; }
+.ph-wipe { position: absolute; z-index: 2; background: var(--c-red); pointer-events: none; }
+.ph-wipe.is-x { top: 0; bottom: 0; left: 0; width: 6px; }
+.ph-wipe.is-y { left: 0; right: 0; bottom: 0; height: 6px; }
+
+
+/* ---------- 12. Reduced motion: respect user settings ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

@@ -30,7 +30,8 @@ index.html              the page: all sections
 css/style.css           all styling (brand colours & fonts in section 2)
 js/projects.js          portfolio data: edit this to add designs
 js/portfolio.js         gallery, filters and full-size viewer
-js/main.js              header, mobile menu, hero showcase, About tabs
+js/main.js              header, mobile menu, hero showcase, About tabs,
+                        enquiry form, photo collage, scroll animations
 assets/
   fonts/                Anton + Archivo (self-hosted, SIL Open Font License)
   images/branding/      logo, favicon, app icons
@@ -40,8 +41,17 @@ assets/
 
 ## Status
 
-Done: header and navigation, hero, About, Portfolio, Services (with pricing), Contact, Footer.
-Next: polish, performance and accessibility pass, then deployment.
+Done: all sections, animations, accessibility and speed pass.
+Lighthouse (December 2026, local test): 100 for Performance, Accessibility,
+Best Practices and SEO on mobile and desktop; no axe accessibility violations.
+Next: deployment.
+
+## Photos and animation
+
+- The About collage shows five photos at a time and swaps in the others from the
+  list at the top of section 8 in `js/main.js`. Add or remove photos there.
+- Animations switch off automatically for visitors whose phone or computer is
+  set to reduce motion. Without JavaScript, everything is shown without animation.
 
 ## Changing contact details
 

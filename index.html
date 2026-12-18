@@ -9,6 +9,7 @@
   <meta name="description" content="KAAM-J GRAPHICS is the graphic design brand of Kofi Annan Akpah Michael John, creating church and event flyers, promotional adverts and social media graphics in Ghana.">
   <meta name="author" content="Kofi Annan Akpah Michael John">
   <meta name="theme-color" content="#0d0d0d">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="KAAM-J GRAPHICS | Graphic Design &amp; Creative Services">
   <meta property="og:description" content="Original, detail-driven graphic design and visual storytelling.">
@@ -22,6 +23,11 @@
   <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Turn on entrance animations only if the visitor hasn't asked for reduced motion.
+       Runs before the page paints, so nothing flashes. Without JavaScript, everything simply shows. -->
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +38,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="KAAM-J GRAPHICS, back to top">
-        <img src="assets/images/branding/logo.png" alt="" width="733" height="252">
+        <img src="assets/images/branding/logo-400.webp" alt="" width="400" height="138">
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-word">Graphics</span>
       </a>
@@ -505,7 +511,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="brand brand-stacked">
-            <img src="assets/images/branding/logo.png" alt="KAAM-J" width="733" height="252" loading="lazy">
+            <img src="assets/images/branding/logo-400.webp" alt="KAAM-J" width="400" height="138" loading="lazy">
             <span class="brand-word">Graphics</span>
           </div>
           <p class="footer-statement">Design that speaks before you do.</p>
