@@ -35,7 +35,7 @@ assets/
   fonts/                Anton + Archivo (self-hosted, SIL Open Font License)
   images/branding/      logo, favicon, app icons
   images/portfolio/     designs in three web sizes (.webp, -900.webp, -480.webp)
-  images/profile/       portrait photo goes here
+  images/profile/       photos of Michael for the About collage
 ```
 
 ## Status
@@ -45,7 +45,7 @@ Next: polish, performance and accessibility pass, then deployment.
 
 ## Changing contact details
 
-- Contact links (WhatsApp, email, Instagram, Pinterest, LinkedIn) are in `index.html`,
+- Contact links (WhatsApp, email, Instagram, TikTok, Pinterest, LinkedIn) are in `index.html`,
   in the Contact section and again in the footer.
 - The enquiry form sends to the WhatsApp number and email set at the top of
   section 7 in `js/main.js`. The WhatsApp number is written as 233 (Ghana) followed

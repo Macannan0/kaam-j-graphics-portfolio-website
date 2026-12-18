@@ -347,27 +347,37 @@ ul { list-style: none; }
 
 .about-grid { display: grid; gap: 2.5rem; }
 
-.portrait {
-  position: relative; overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--c-surface);
-  aspect-ratio: 4 / 5;
+/* Photo collage: five photos in a mosaic (photos of people may be cropped;
+   designs never are). object-position keeps each face in frame. */
+.collage-grid {
+  display: grid; gap: 0.5rem;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas: "a b" "a c" "d e";
+  aspect-ratio: 5 / 6;
 }
-.portrait > img:not(.portrait-mark) { width: 100%; height: 100%; object-fit: cover; }
-.portrait.is-placeholder {
-  display: grid; place-items: center;
-  border: 1px solid var(--c-line);
-  aspect-ratio: 16 / 9;                         /* shorter on phones until the real photo arrives */
+.ph {
+  position: relative; overflow: hidden; min-height: 0;
+  border-radius: var(--radius); background: var(--c-surface);
 }
-.portrait.is-placeholder::before {
-  content: ""; position: absolute; top: 1.25rem; left: 1.25rem;
-  width: 0.6rem; height: 0.6rem; background: var(--c-blue);
+.ph img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.2s var(--ease);
 }
-.portrait-mark { width: 4.5rem; height: auto; margin-bottom: 1.5rem; opacity: 0.16; filter: grayscale(1) brightness(2); }
-.portrait figcaption {
-  position: absolute; left: 1.25rem; bottom: 1.1rem;
+.ph:hover img { transform: scale(1.04); }
+.ph-a { grid-area: a; }  .ph-a img { object-position: 50% 30%; }
+.ph-b { grid-area: b; }  .ph-b img { object-position: 50% 30%; }
+.ph-c { grid-area: c; }  .ph-c img { object-position: 50% 22%; }
+.ph-d { grid-area: d; }  .ph-d img { object-position: 50% 40%; }
+.ph-e { grid-area: e; }  .ph-e img { object-position: 50% 36%; }
+.ph-a::before {                                  /* the logo's blue square, as a corner tag */
+  content: ""; position: absolute; z-index: 1; top: 0; left: 0;
+  width: 0.9rem; height: 0.9rem; background: var(--c-blue);
+}
+.collage figcaption {
+  display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem;
   font-size: 0.65rem; font-weight: 600; font-stretch: 125%;
-  letter-spacing: 0.24em; text-transform: uppercase; color: #5c5c5c;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-muted);
 }
 
 .about-body > p { color: var(--c-muted); margin-top: 1.1rem; max-width: 38rem; }
@@ -808,9 +818,7 @@ ul { list-style: none; }
   .contact-grid { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
 
   .about-grid { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
-  .portrait { position: sticky; top: calc(var(--header-h) + 2rem); }
-  .portrait.is-placeholder { aspect-ratio: 4 / 5; }
-  .portrait-mark { height: auto; width: min(38%, 9rem); margin-bottom: 0; }
+  .collage { position: sticky; top: calc(var(--header-h) + 2rem); }
   .gallery { --gap-x: 1.75rem; --gap-y: 2.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   /* Viewer: image left, details right */
