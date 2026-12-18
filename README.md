@@ -3,6 +3,8 @@
 The portfolio website of **KAAM-J GRAPHICS**, the graphic design brand of
 Kofi Annan Akpah Michael John. KAAM-J is built from his initials.
 
+**Live site:** https://macannan0.github.io/kaam-j-graphics-portfolio-website/
+
 Built with plain **HTML, CSS and JavaScript**. No frameworks and no build step:
 open `index.html` and it works.
 
@@ -41,10 +43,10 @@ assets/
 
 ## Status
 
-Done: all sections, animations, accessibility and speed pass.
-Lighthouse (December 2026, local test): 100 for Performance, Accessibility,
+Live on GitHub Pages (published from the `main` branch; every push updates the
+site within a minute or two).
+Lighthouse on the live site (December 2026): 100 for Performance, Accessibility,
 Best Practices and SEO on mobile and desktop; no axe accessibility violations.
-Next: deployment.
 
 ## Photos and animation
 
