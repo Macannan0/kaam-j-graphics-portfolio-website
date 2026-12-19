@@ -59,6 +59,13 @@ window.PROJECTS = [
     featured: true
   },
   {
+    title: "Happy 35th Anniversary: Bishop Moses Opoku",
+    category: "celebrations", type: "Anniversary graphic",
+    file: "happy-35th-anniversary", width: 960, height: 1280,
+    description: "Anniversary tribute for Bishop Moses Opoku of Glorious Temple of God Ministry Int'l, pairing a bold 35th headline and a written tribute with a cut-out portrait.",
+    featured: true
+  },
+  {
     title: "Graduate With Us",
     category: "promotional", type: "Promotional ad",
     file: "graduate-with-us", width: 1020, height: 1431,
