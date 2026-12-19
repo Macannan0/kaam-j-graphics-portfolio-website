@@ -585,8 +585,9 @@ ul { list-style: none; }
 /* Tutorial technique refined: card lifts, background shifts, red line grows */
 .service {
   position: relative; display: flex; flex-direction: column;
-  padding: 2rem 1.75rem 1.75rem;
+  padding: 1.25rem 1.25rem 1.75rem;
   background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius);
+  container-type: inline-size;                  /* lets the empty preview match the strips' height */
   transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .service::before {
@@ -602,7 +603,7 @@ ul { list-style: none; }
 }
 .service:hover .service-num { color: var(--c-red); }
 .service-title {
-  margin-top: 2.25rem;
+  margin-top: 0.75rem;
   font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
   font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem); line-height: 1.05;
 }
@@ -644,7 +645,16 @@ ul { list-style: none; }
 
 /* Preview strip: designs at their natural shape, never cropped.
    JS sizes each column by the design's proportions so all share one height. */
-.tier-previews { display: grid; gap: 0.5rem; align-items: start; margin-bottom: 1.5rem; }
+.tier-previews, .service-previews { display: grid; gap: 0.5rem; align-items: start; margin-bottom: 1.5rem; }
+.service-previews { position: relative; z-index: 1; }   /* thumbnails stay clickable above the card */
+.service-previews.is-empty {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  aspect-ratio: 2.8 / 1;
+  height: calc((100cqw - 1.5rem) / 2.8);           /* same height as the other cards' strips */
+  border: 1px dashed #333; border-radius: 3px;
+  font-size: 0.65rem; font-weight: 600; font-stretch: 125%;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-faint);
+}
 .tier-thumb {
   display: block; border-radius: 3px; overflow: hidden; background: var(--c-surface-2);
   transition: transform var(--dur) var(--ease);
@@ -806,7 +816,6 @@ ul { list-style: none; }
   .section-head { grid-template-columns: 1fr auto; }
 
   .services-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .service { min-height: 21rem; }
 
   .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 0; gap: 1.5rem; }
   .process-steps li {

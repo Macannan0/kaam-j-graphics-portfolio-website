@@ -235,14 +235,27 @@
   });
 
 
-  /* ---------- 5. Pricing previews ----------
-     Fills each .tier-previews[data-previews="file,file,..."] with
-     thumbnails; clicking one opens the viewer on that tier's designs. */
-  document.querySelectorAll(".tier-previews[data-previews]").forEach((strip) => {
+  /* ---------- 5. Design previews (pricing tiers and service cards) ----------
+     Fills each [data-previews="file,file,..."] strip with thumbnails; clicking
+     one opens the viewer on that strip's designs. Thumbnails share one height
+     and keep their true shape (no cropping). data-basis (optional) pads shorter
+     sets with empty space so strips in different cards line up exactly.       */
+  document.querySelectorAll("[data-previews]").forEach((strip) => {
     const list = strip.dataset.previews.split(",")
       .map((f) => PROJECTS.findIndex((p) => p.file === f.trim()))
       .filter((i) => i >= 0);
-    strip.style.gridTemplateColumns = list.map((i) => (PROJECTS[i].width / PROJECTS[i].height).toFixed(3) + "fr").join(" ");
+    if (!list.length) return;
+    const ratios = list.map((i) => PROJECTS[i].width / PROJECTS[i].height);
+    const columns = ratios.map((r) => r.toFixed(3) + "fr");
+    const basis = parseFloat(strip.dataset.basis) || 0;
+    const sum = ratios.reduce((a, b) => a + b, 0);
+    if (basis) {
+      // Always four columns (so every strip has the same gaps); empty ones take the slack
+      const fillers = Math.max(1, 4 - list.length);
+      const each = Math.max(0, basis - sum) / fillers;
+      for (let k = 0; k < fillers; k++) columns.push(each.toFixed(3) + "fr");
+    }
+    strip.style.gridTemplateColumns = columns.join(" ");
     list.forEach((i) => {
       const p = PROJECTS[i];
       const btn = document.createElement("button");
