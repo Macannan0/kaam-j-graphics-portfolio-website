@@ -64,17 +64,11 @@
 
   /* ---------- 5. Hero showcase ----------
      Uses designs marked featured: true in js/projects.js.
-     Larger screens: two slowly drifting columns (items duplicated so the
-     loop is seamless).
-     Phones: one large design at a time, fading to the next every few
-     seconds. It uses featured designs that are not among the six
-     "Recent designs" below it, so the same work is not shown twice.      */
+     Two slowly drifting columns, on every screen size (items duplicated
+     so the loop is seamless).                                           */
   const showcase = document.getElementById("hero-showcase");
   if (showcase) {
-    const all = window.PROJECTS || [];
-    const featured = all.filter((p) => p.featured);
-    const phone = window.matchMedia("(max-width: 599.98px)");
-    let timer = 0;
+    const featured = (window.PROJECTS || []).filter((p) => p.featured);
 
     // Placeholder shapes (common flyer / social / poster ratios)
     const placeholders = ["4 / 5", "1 / 1", "1 / 1.414", "4 / 5", "9 / 16", "1 / 1"];
@@ -131,42 +125,7 @@
       });
     };
 
-    const buildSingle = () => {
-      const recent = all.slice(0, 6);
-      let list = featured.filter((p) => !recent.includes(p));
-      if (!list.length) list = featured;
-      if (!list.length) { buildColumns(); return; }
-      const frame = document.createElement("div");
-      frame.className = "showcase-frame";
-      const imgs = list.map((p, i) => {
-        const img = makeImg(p, i === 0, "90vw");
-        if (i === 0) img.classList.add("is-current");
-        else img.setAttribute("aria-hidden", "true");
-        frame.appendChild(img);
-        return img;
-      });
-      showcase.appendChild(frame);
-      if (imgs.length < 2 || !document.documentElement.classList.contains("motion")) return;
-      let n = 0;
-      timer = window.setInterval(() => {
-        if (document.hidden) return;
-        imgs[n].classList.remove("is-current");
-        imgs[n].setAttribute("aria-hidden", "true");
-        n = (n + 1) % imgs.length;
-        imgs[n].classList.add("is-current");
-        imgs[n].removeAttribute("aria-hidden");
-      }, 3600);
-    };
-
-    const build = () => {
-      window.clearInterval(timer);
-      showcase.textContent = "";
-      showcase.classList.toggle("is-single", phone.matches);
-      if (phone.matches) buildSingle();
-      else buildColumns();
-    };
-    build();
-    phone.addEventListener("change", build);
+    buildColumns();
   }
 
   /* ---------- 6. About tabs ----------

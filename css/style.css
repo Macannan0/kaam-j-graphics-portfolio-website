@@ -278,21 +278,6 @@ ul { list-style: none; }
 .showcase-item { border-radius: var(--radius); overflow: hidden; background: var(--c-surface-2); }
 .showcase-item img { width: 100%; height: auto; }
 
-/* Phones: one design at a time, fading to the next (set up in main.js).
-   Each design is centred in the frame at its true shape, never cropped. */
-.hero-showcase.is-single {
-  display: block; height: auto;
-  -webkit-mask-image: none; mask-image: none;
-}
-.showcase-frame { position: relative; aspect-ratio: 4 / 5; }
-.showcase-frame img {
-  position: absolute; inset: 0; margin: auto;
-  width: auto; height: auto; max-width: 100%; max-height: 100%;
-  border-radius: var(--radius);
-  opacity: 0; transition: opacity 0.9s var(--ease);
-}
-.showcase-frame img.is-current { opacity: 1; }
-
 /* Placeholder frames, shown until real designs are added */
 .showcase-placeholder {
   display: grid; place-content: center; text-align: center; gap: 0.4rem;
