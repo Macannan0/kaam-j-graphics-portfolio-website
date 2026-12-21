@@ -64,33 +64,42 @@
 
   /* ---------- 5. Hero showcase ----------
      Uses designs marked featured: true in js/projects.js.
-     Items are split across two columns and duplicated so the
-     drifting animation loops seamlessly.                      */
+     Larger screens: two slowly drifting columns (items duplicated so the
+     loop is seamless).
+     Phones: one large design at a time, fading to the next every few
+     seconds. It uses featured designs that are not among the six
+     "Recent designs" below it, so the same work is not shown twice.      */
   const showcase = document.getElementById("hero-showcase");
   if (showcase) {
-    const featured = (window.PROJECTS || []).filter((p) => p.featured);
-    const cols = [...showcase.querySelectorAll(".showcase-col")];
+    const all = window.PROJECTS || [];
+    const featured = all.filter((p) => p.featured);
+    const phone = window.matchMedia("(max-width: 599.98px)");
+    let timer = 0;
 
     // Placeholder shapes (common flyer / social / poster ratios)
     const placeholders = ["4 / 5", "1 / 1", "1 / 1.414", "4 / 5", "9 / 16", "1 / 1"];
+
+    const makeImg = (p, eager, sizes) => {
+      const img = document.createElement("img");
+      const sources = window.kjImageFor ? window.kjImageFor(p) : { src: p.image };
+      img.src = sources.src;
+      if (sources.srcset) {
+        img.srcset = sources.srcset;
+        img.sizes = sizes;
+      }
+      img.alt = p.title;
+      img.width = p.width;
+      img.height = p.height;
+      img.loading = eager ? "eager" : "lazy";
+      img.decoding = "async";
+      return img;
+    };
 
     const makeItem = (p, i) => {
       const fig = document.createElement("figure");
       if (p) {
         fig.className = "showcase-item";
-        const img = document.createElement("img");
-        const sources = window.kjImageFor ? window.kjImageFor(p) : { src: p.image };
-        img.src = sources.src;
-        if (sources.srcset) {
-          img.srcset = sources.srcset;
-          img.sizes = "(min-width: 960px) 20vw, 45vw";
-        }
-        img.alt = p.title;
-        img.width = p.width;
-        img.height = p.height;
-        img.loading = i < 2 ? "eager" : "lazy";
-        img.decoding = "async";
-        fig.appendChild(img);
+        fig.appendChild(makeImg(p, i < 2, "(min-width: 960px) 20vw, 45vw"));
       } else {
         fig.className = "showcase-placeholder";
         fig.style.aspectRatio = placeholders[i % placeholders.length];
@@ -100,21 +109,64 @@
       return fig;
     };
 
-    const items = featured.length ? featured : placeholders.map(() => null);
-    cols.forEach((col, c) => {
-      const track = document.createElement("div");
-      track.className = "showcase-track";
-      const colItems = items.filter((_, i) => i % 2 === c);
-      // Render twice for a seamless loop; second copy hidden from screen readers
-      [0, 1].forEach((copy) => {
-        colItems.forEach((p, i) => {
-          const el = makeItem(p, i * 2 + c);
-          if (copy) el.setAttribute("aria-hidden", "true");
-          track.appendChild(el);
+    const buildColumns = () => {
+      const items = featured.length ? featured : placeholders.map(() => null);
+      [0, 1].forEach((c) => {
+        const col = document.createElement("div");
+        col.className = "showcase-col";
+        col.dataset.col = c;
+        const track = document.createElement("div");
+        track.className = "showcase-track";
+        const colItems = items.filter((_, i) => i % 2 === c);
+        // Render twice for a seamless loop; second copy hidden from screen readers
+        [0, 1].forEach((copy) => {
+          colItems.forEach((p, i) => {
+            const el = makeItem(p, i * 2 + c);
+            if (copy) el.setAttribute("aria-hidden", "true");
+            track.appendChild(el);
+          });
         });
+        col.appendChild(track);
+        showcase.appendChild(col);
       });
-      col.appendChild(track);
-    });
+    };
+
+    const buildSingle = () => {
+      const recent = all.slice(0, 6);
+      let list = featured.filter((p) => !recent.includes(p));
+      if (!list.length) list = featured;
+      if (!list.length) { buildColumns(); return; }
+      const frame = document.createElement("div");
+      frame.className = "showcase-frame";
+      const imgs = list.map((p, i) => {
+        const img = makeImg(p, i === 0, "90vw");
+        if (i === 0) img.classList.add("is-current");
+        else img.setAttribute("aria-hidden", "true");
+        frame.appendChild(img);
+        return img;
+      });
+      showcase.appendChild(frame);
+      if (imgs.length < 2 || !document.documentElement.classList.contains("motion")) return;
+      let n = 0;
+      timer = window.setInterval(() => {
+        if (document.hidden) return;
+        imgs[n].classList.remove("is-current");
+        imgs[n].setAttribute("aria-hidden", "true");
+        n = (n + 1) % imgs.length;
+        imgs[n].classList.add("is-current");
+        imgs[n].removeAttribute("aria-hidden");
+      }, 3600);
+    };
+
+    const build = () => {
+      window.clearInterval(timer);
+      showcase.textContent = "";
+      showcase.classList.toggle("is-single", phone.matches);
+      if (phone.matches) buildSingle();
+      else buildColumns();
+    };
+    build();
+    phone.addEventListener("change", build);
   }
 
   /* ---------- 6. About tabs ----------

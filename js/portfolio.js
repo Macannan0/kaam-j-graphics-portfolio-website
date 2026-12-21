@@ -245,23 +245,30 @@
      Fills each [data-previews="file,file,..."] strip with thumbnails; clicking
      one opens the viewer on that strip's designs. Thumbnails share one height
      and keep their true shape (no cropping). data-basis (optional) pads shorter
-     sets with empty space so strips in different cards line up exactly.       */
+     sets with empty space so strips in different cards line up exactly.
+     On phones, service cards show their first two designs only.              */
   document.querySelectorAll("[data-previews]").forEach((strip) => {
     const list = strip.dataset.previews.split(",")
       .map((f) => PROJECTS.findIndex((p) => p.file === f.trim()))
       .filter((i) => i >= 0);
     if (!list.length) return;
     const ratios = list.map((i) => PROJECTS[i].width / PROJECTS[i].height);
-    const columns = ratios.map((r) => r.toFixed(3) + "fr");
     const basis = parseFloat(strip.dataset.basis) || 0;
-    const sum = ratios.reduce((a, b) => a + b, 0);
-    if (basis) {
-      // Always four columns (so every strip has the same gaps); empty ones take the slack
-      const fillers = Math.max(1, 4 - list.length);
-      const each = Math.max(0, basis - sum) / fillers;
-      for (let k = 0; k < fillers; k++) columns.push(each.toFixed(3) + "fr");
-    }
-    strip.style.gridTemplateColumns = columns.join(" ");
+    const columnsFor = (rs, total) => {
+      const cols = rs.map((r) => r.toFixed(3) + "fr");
+      if (total) {
+        // Always four columns (so every strip has the same gaps); empty ones take the slack
+        const sum = rs.reduce((a, b) => a + b, 0);
+        const fillers = Math.max(1, 4 - rs.length);
+        const each = Math.max(0, total - sum) / fillers;
+        for (let k = 0; k < fillers; k++) cols.push(each.toFixed(3) + "fr");
+      }
+      return cols.join(" ");
+    };
+    strip.style.setProperty("--cols", columnsFor(ratios, basis));
+    // Phones show the first two designs of a service, larger (see style.css);
+    // the viewer still steps through all of them.
+    if (basis) strip.style.setProperty("--cols-phone", columnsFor(ratios.slice(0, 2), 2.2));
     list.forEach((i) => {
       const p = PROJECTS[i];
       const btn = document.createElement("button");

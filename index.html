@@ -96,13 +96,10 @@
           </div>
         </div>
 
-        <!-- Showcase: two slowly moving columns of artwork.
-             Filled from js/projects.js (items marked featured: true).
-             Until real designs are added, placeholders are shown. -->
-        <div class="hero-showcase" id="hero-showcase" aria-label="Featured designs">
-          <div class="showcase-col" data-col="0"></div>
-          <div class="showcase-col" data-col="1"></div>
-        </div>
+        <!-- Showcase, filled from js/projects.js (items marked featured: true):
+             two slowly moving columns of artwork on larger screens, one design
+             at a time on phones. Placeholders show until designs are added. -->
+        <div class="hero-showcase" id="hero-showcase" role="group" aria-label="Featured designs"></div>
       </div>
     </section>
 
@@ -116,9 +113,10 @@
             <p class="section-label">Selected work</p>
             <h2 class="section-title" id="recent-title">Recent designs</h2>
           </div>
-          <a class="btn btn-outline" href="portfolio.html">View all work</a>
+          <a class="btn btn-outline recent-all" href="portfolio.html">View all work</a>
         </div>
         <ul class="gallery" id="gallery" data-limit="6" aria-label="Recent designs"></ul>
+        <p class="recent-more"><a class="btn btn-outline" href="portfolio.html">View all work</a></p>
       </div>
     </section>
 
