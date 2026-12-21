@@ -64,8 +64,9 @@ The categories are `church`, `promotional` and `celebrations`, and the
 
 Live on GitHub Pages (published from the `main` branch; every push updates the
 site within a minute or two).
-Lighthouse on the live site (December 2026): 100 for Performance, Accessibility,
-Best Practices and SEO on mobile and desktop; no axe accessibility violations.
+Lighthouse on the live five-page site (December 2026): 99 to 100 for Performance
+and 100 for Accessibility, Best Practices and SEO on every page, mobile and
+desktop; no axe accessibility violations.
 
 ## Photos and animation
 
