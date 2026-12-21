@@ -3,7 +3,7 @@
    1. Footer year
    2. Header background on scroll
    3. Mobile menu (open / close / keyboard)
-   4. Highlight the nav link for the section in view
+   4. Current page in the menu (set in the HTML)
    5. Hero showcase (featured designs or placeholders)
    6. About tabs
    7. Enquiry form (WhatsApp / email)
@@ -57,23 +57,9 @@
   desktop.addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
 
-  /* ---------- 4. Active nav link ---------- */
-  const links = [...document.querySelectorAll(".nav-link")];
-  const sections = links
-    .map((a) => document.querySelector(a.getAttribute("href")))
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((a) =>
-          a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id)
-        );
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });   // a section counts as "current" near mid-screen
-    sections.forEach((s) => observer.observe(s));
-  }
+  /* ---------- 4. Active nav link ----------
+     Each page marks its own menu item in the HTML with aria-current="page",
+     so this works even without JavaScript. Nothing to do here.            */
 
 
   /* ---------- 5. Hero showcase ----------

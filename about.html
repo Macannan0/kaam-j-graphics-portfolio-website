@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO & sharing =====
+       Each page has its own title, description and address. If the site moves to
+       its own domain, change the full addresses (canonical, og:url, og:image). -->
+  <title>About | KAAM-J GRAPHICS</title>
+  <meta name="description" content="Meet Kofi Annan Akpah Michael John, the designer behind KAAM-J GRAPHICS, creating church, event and promotional designs in Kumasi and Accra, Ghana.">
+  <meta name="author" content="Kofi Annan Akpah Michael John">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://macannan0.github.io/kaam-j-graphics-portfolio-website/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KAAM-J GRAPHICS">
+  <meta property="og:url" content="https://macannan0.github.io/kaam-j-graphics-portfolio-website/about.html">
+  <meta property="og:title" content="About | KAAM-J GRAPHICS">
+  <meta property="og:description" content="Meet Kofi Annan Akpah Michael John, the designer behind KAAM-J GRAPHICS, creating church, event and promotional designs in Kumasi and Accra, Ghana.">
+  <meta property="og:image" content="https://macannan0.github.io/kaam-j-graphics-portfolio-website/assets/images/branding/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KAAM-J GRAPHICS: Design that speaks before you do, beside a wall of flyer designs">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Preload fonts so headings don't flash in a fallback font -->
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Turn on entrance animations only if the visitor hasn't asked for reduced motion.
+       Runs before the page paints, so nothing flashes. Without JavaScript, everything simply shows. -->
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================================================
+       HEADER & NAVIGATION
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="KAAM-J GRAPHICS, home">
+        <img src="assets/images/branding/logo-400.webp" alt="" width="400" height="138">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-word">Graphics</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+          <li><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary nav-cta" href="contact.html">Start a project</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <main id="main">
+
+    <!-- =========================================================
+         ABOUT
+         ========================================================= -->
+    <section class="section page-first about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <p class="section-label">01 / About</p>
+        <h1 class="section-title" id="about-title">The name behind the mark</h1>
+
+        <!-- KAAM-J decoded: each initial expands to the full name -->
+        <div class="initials" role="img" aria-label="KAAM-J stands for Kofi Annan Akpah Michael John">
+          <span class="initial"><b>K</b><i>Kofi</i></span>
+          <span class="initial"><b>A</b><i>Annan</i></span>
+          <span class="initial"><b>A</b><i>Akpah</i></span>
+          <span class="initial"><b>M</b><i>Michael</i></span>
+          <span class="initial-dash" aria-hidden="true"></span>
+          <span class="initial"><b>J</b><i>John</i></span>
+        </div>
+
+        <div class="about-grid">
+          <!-- PHOTO COLLAGE
+               Five photos in a mosaic. To swap one, save a new photo in
+               assets/images/profile/ (a 900px-wide .webp and a 480px-wide -480.webp)
+               and change its file names and alt text below.          -->
+          <figure class="collage">
+            <div class="collage-grid">
+              <div class="ph ph-a"><img src="assets/images/profile/michael-stairs.webp" srcset="assets/images/profile/michael-stairs-480.webp 480w, assets/images/profile/michael-stairs.webp 900w" sizes="(min-width: 960px) 26vw, 60vw" alt="Michael smiling by a staircase, in a beige polo with a lanyard and a bag on one shoulder" width="900" height="1200" loading="lazy" decoding="async"></div>
+              <div class="ph ph-b"><img src="assets/images/profile/michael-steps-480.webp" srcset="assets/images/profile/michael-steps-480.webp 480w, assets/images/profile/michael-steps.webp 900w" sizes="(min-width: 960px) 17vw, 40vw" alt="Michael sitting on concrete steps, smiling" width="900" height="1200" loading="lazy" decoding="async"></div>
+              <div class="ph ph-c"><img src="assets/images/profile/michael-hackathon-480.webp" srcset="assets/images/profile/michael-hackathon-480.webp 480w, assets/images/profile/michael-hackathon.webp 900w" sizes="(min-width: 960px) 17vw, 40vw" alt="Michael in a SecureAI Hackathon T-shirt in a sunny corridor" width="900" height="1200" loading="lazy" decoding="async"></div>
+              <div class="ph ph-d"><img src="assets/images/profile/michael-campus.webp" srcset="assets/images/profile/michael-campus-480.webp 480w, assets/images/profile/michael-campus.webp 900w" sizes="(min-width: 960px) 26vw, 60vw" alt="Michael standing outdoors on campus in a white jersey" width="900" height="1200" loading="lazy" decoding="async"></div>
+              <div class="ph ph-e"><img src="assets/images/profile/michael-thumbs-up-480.webp" srcset="assets/images/profile/michael-thumbs-up-480.webp 480w, assets/images/profile/michael-thumbs-up.webp 900w" sizes="(min-width: 960px) 17vw, 40vw" alt="Michael giving a thumbs up in a bright patterned shirt" width="900" height="1200" loading="lazy" decoding="async"></div>
+            </div>
+            <figcaption><span class="signature-square" aria-hidden="true"></span>Kofi Annan Akpah Michael John</figcaption>
+          </figure>
+
+          <div class="about-body">
+            <p class="about-lead">
+              Hi, I'm <strong>Kofi Annan Akpah Michael John</strong>. KAAM-J is my
+              initials, so every design that carries the brand carries my name too.
+            </p>
+            <p>
+              My design journey began in June 2025, during my first year at university,
+              creating graphics for church programmes at PENSA-KNUST. What started as
+              serving my fellowship became a craft I take seriously: shaping type,
+              colour and imagery into work that gets people to notice, show up and remember.
+            </p>
+            <p>
+              Church and ministry design is where I feel most at home, but I love
+              variety, from promotional campaigns for businesses to celebration
+              graphics. I'm from Accra and currently based in Kumasi, where I study.
+            </p>
+
+            <dl class="facts">
+              <div><dt>Based in</dt><dd>Kumasi &amp; Accra, Ghana</dd></div>
+              <div><dt>Designing since</dt><dd>June 2025</dd></div>
+              <div><dt>Main tool</dt><dd>Adobe Photoshop</dd></div>
+              <div><dt>Focus</dt><dd>Church &amp; event design</dd></div>
+            </dl>
+
+            <!-- Tabs (tutorial technique, made accessible with keyboard support) -->
+            <div class="tabs">
+              <div class="tab-list" role="tablist" aria-label="More about my work">
+                <button class="tab" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="true">What I do</button>
+                <button class="tab" role="tab" id="tab-philosophy" aria-controls="panel-philosophy" aria-selected="false" tabindex="-1">Philosophy</button>
+                <button class="tab" role="tab" id="tab-journey" aria-controls="panel-journey" aria-selected="false" tabindex="-1">Journey</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills">
+                <ul class="skill-list">
+                  <li>Event &amp; programme flyers</li>
+                  <li>Church &amp; ministry graphics</li>
+                  <li>Promotional adverts</li>
+                  <li>Social media graphics</li>
+                  <li>Typography &amp; layout</li>
+                  <li>Photo manipulation &amp; compositing</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-philosophy" aria-labelledby="tab-philosophy" hidden>
+                <blockquote class="philosophy-quote">
+                  A design should be understood in a glance, stay honest to its
+                  message, and be finished down to the last detail.
+                </blockquote>
+                <ol class="principles">
+                  <li><b>Clarity first.</b> The key information (what, when, where) should be readable in seconds.</li>
+                  <li><b>Story-led.</b> Every piece has a mood and a message, and the visuals should carry both.</li>
+                  <li><b>Detail-driven.</b> Alignment, spacing and finish are what make a design feel professional.</li>
+                </ol>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-journey" aria-labelledby="tab-journey" hidden>
+                <ol class="timeline">
+                  <li><span class="when">June 2025</span><span class="what">Started designing graphics for church programmes at PENSA-KNUST.</span></li>
+                  <li><span class="when">Today</span><span class="what">Designing flyers, adverts and social media graphics for ministries, student groups and businesses.</span></li>
+                  <li><span class="when">Next</span><span class="what">Growing KAAM-J GRAPHICS into a trusted creative brand.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand brand-stacked">
+            <img src="assets/images/branding/logo-400.webp" alt="KAAM-J" width="400" height="138" loading="lazy">
+            <span class="brand-word">Graphics</span>
+          </div>
+          <p class="footer-statement">Design that speaks before you do.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer">
+          <p class="footer-head">Explore</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="services.html#pricing">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <p class="footer-head">Connect</p>
+          <ul>
+            <li><a href="https://wa.me/233534701148" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:akpahmichael145@gmail.com">Email</a></li>
+            <li><a href="https://www.instagram.com/michael_annan0/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@kaam_jgraphics" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://pin.it/yEJ21N0uU" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="https://www.linkedin.com/in/michael-akpah-18166b20a/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="year"></span> KAAM-J GRAPHICS. All rights reserved.</p>
+        <a class="to-top" href="#main">Back to top
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

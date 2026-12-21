@@ -8,6 +8,8 @@ Kofi Annan Akpah Michael John. KAAM-J is built from his initials.
 Built with plain **HTML, CSS and JavaScript**. No frameworks and no build step:
 open `index.html` and it works.
 
+The site has five pages: Home, About, Portfolio, Services and Contact.
+
 ## Run it on your computer
 
 1. Open this folder in **VS Code**.
@@ -21,17 +23,22 @@ The page reloads automatically every time you save a file.
 1. Put the image in `assets/images/portfolio/`.
 2. Open `js/projects.js`, copy one `{ ... }` block, paste it where you want the
    design to appear, and change the title, category, file name and size.
-3. Save. The gallery, filters and hero showcase update automatically.
+3. Save. The Portfolio gallery, the filters, the Services previews, the hero
+   showcase and the six "Recent designs" on Home all update automatically.
 
 Full instructions are at the top of `js/projects.js`.
 
 ## Folder structure
 
 ```
-index.html              the page: all sections
+index.html              Home: hero, recent designs, call to action
+about.html              About: name story, photo collage, tabs
+portfolio.html          Portfolio: full gallery with filters
+services.html           Services, process and pricing
+contact.html            Contact details and the enquiry form
 css/style.css           all styling (brand colours & fonts in section 2)
 js/projects.js          portfolio data: edit this to add designs
-js/portfolio.js         gallery, filters and full-size viewer
+js/portfolio.js         gallery, filters, Services previews and full-size viewer
 js/main.js              header, mobile menu, hero showcase, About tabs,
                         enquiry form, photo collage, scroll animations
 assets/
@@ -40,6 +47,18 @@ assets/
   images/portfolio/     designs in three web sizes (.webp, -900.webp, -480.webp)
   images/profile/       photos of Michael for the About collage
 ```
+
+### Header and footer
+
+The header (menu) and footer are written out on every page. If you change a menu
+item, a footer link or a contact link there, make the same change in all five
+HTML files. Each page marks its own menu item with `aria-current="page"`.
+
+### Linking to one category
+
+`portfolio.html?filter=church` opens the Portfolio with that category chosen.
+The categories are `church`, `promotional` and `celebrations`, and the
+"See examples" links on the Services page use them.
 
 ## Status
 
@@ -57,8 +76,8 @@ Best Practices and SEO on mobile and desktop; no axe accessibility violations.
 
 ## Changing contact details
 
-- Contact links (WhatsApp, email, Instagram, TikTok, Pinterest, LinkedIn) are in `index.html`,
-  in the Contact section and again in the footer.
+- Contact links (WhatsApp, email, Instagram, TikTok, Pinterest, LinkedIn) are in
+  `contact.html`, and again in the footer of all five pages.
 - The enquiry form sends to the WhatsApp number and email set at the top of
   section 7 in `js/main.js`. The WhatsApp number is written as 233 (Ghana) followed
   by the number without its first 0.
