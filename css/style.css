@@ -500,6 +500,9 @@ ul { list-style: none; }
   grid-auto-rows: 4px; column-gap: var(--gap-x);
   align-items: start;
 }
+/* Hold the space while the script builds the gallery, so the footer
+   does not appear first and then jump down. */
+@media (scripting: enabled) { .gallery:empty { min-height: 100vh; } }
 .gallery-item {
   grid-row-end: span var(--span, 60);
   padding-bottom: var(--gap-y);
