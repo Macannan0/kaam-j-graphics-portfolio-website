@@ -844,9 +844,11 @@ ul { list-style: none; }
   .service:hover { transform: none; background: none; }
   .service::before { display: none; }
   .tier-featured { border-top: 2px solid var(--c-red); }
-  .service-previews { grid-template-columns: var(--cols-phone, var(--cols, none)); }
-  .service-previews .tier-thumb:nth-of-type(n+3) { display: none; }
-  .service-previews.is-empty { aspect-ratio: auto; height: calc((100cqw - 1.5rem) / 2.2); }
+  /* One design per service and per price (the viewer shows the rest) */
+  .service-previews, .tier-previews { grid-template-columns: var(--cols-phone, var(--cols, none)); }
+  .service-previews .tier-thumb:nth-of-type(n+2),
+  .tier-previews .tier-thumb:nth-of-type(n+2) { display: none; }
+  .service-previews.is-empty { aspect-ratio: auto; height: calc((100cqw - 1.5rem) / 1.6); }
 
   /* Footer: the two link lists side by side; the logo is already at the top */
   .site-footer { padding-block: 3rem 2rem; }

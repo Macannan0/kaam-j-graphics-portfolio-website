@@ -246,7 +246,7 @@
      one opens the viewer on that strip's designs. Thumbnails share one height
      and keep their true shape (no cropping). data-basis (optional) pads shorter
      sets with empty space so strips in different cards line up exactly.
-     On phones, service cards show their first two designs only.              */
+     On phones, each strip shows its first design only.                       */
   document.querySelectorAll("[data-previews]").forEach((strip) => {
     const list = strip.dataset.previews.split(",")
       .map((f) => PROJECTS.findIndex((p) => p.file === f.trim()))
@@ -266,9 +266,9 @@
       return cols.join(" ");
     };
     strip.style.setProperty("--cols", columnsFor(ratios, basis));
-    // Phones show the first two designs of a service, larger (see style.css);
-    // the viewer still steps through all of them.
-    if (basis) strip.style.setProperty("--cols-phone", columnsFor(ratios.slice(0, 2), 2.2));
+    // Phones show only the first design of each strip, larger (see style.css);
+    // tapping it opens the viewer, which still steps through all of them.
+    strip.style.setProperty("--cols-phone", columnsFor(ratios.slice(0, 1), 1.6));
     list.forEach((i) => {
       const p = PROJECTS[i];
       const btn = document.createElement("button");
