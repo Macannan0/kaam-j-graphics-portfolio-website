@@ -31,10 +31,17 @@
   <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Turn on entrance animations only if the visitor hasn't asked for reduced motion.
-       Runs before the page paints, so nothing flashes. Without JavaScript, everything simply shows. -->
+  <!-- Runs before the page paints, so nothing flashes. Without JavaScript, everything simply shows.
+       "motion": entrance animations, only if the visitor hasn't asked for reduced motion.
+       "festive": Christmas touches, from 1 December to 6 January by the visitor's own date.
+       Add ?festive=1 to the address to preview them any time, or ?festive=0 to hide them. -->
   <script>
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    (function (root) {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("motion");
+      var now = new Date(), month = now.getMonth(), day = now.getDate();
+      var ask = /[?&]festive=([01])/.exec(window.location.search);
+      if (ask ? ask[1] === "1" : month === 11 || (month === 0 && day <= 6)) root.classList.add("festive");
+    })(document.documentElement);
   </script>
 </head>
 <body>
@@ -169,7 +176,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">&copy; <span id="year"></span> KAAM-J GRAPHICS. All rights reserved.</p>
+        <p class="footer-copy">&copy; <span id="year"></span> KAAM-J GRAPHICS. All rights reserved.<span class="season-on"> Merry Christmas!</span></p>
         <a class="to-top" href="#main">Back to top
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
         </a>

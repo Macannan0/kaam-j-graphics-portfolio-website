@@ -31,10 +31,17 @@
   <link rel="icon" type="image/png" href="assets/images/branding/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Turn on entrance animations only if the visitor hasn't asked for reduced motion.
-       Runs before the page paints, so nothing flashes. Without JavaScript, everything simply shows. -->
+  <!-- Runs before the page paints, so nothing flashes. Without JavaScript, everything simply shows.
+       "motion": entrance animations, only if the visitor hasn't asked for reduced motion.
+       "festive": Christmas touches, from 1 December to 6 January by the visitor's own date.
+       Add ?festive=1 to the address to preview them any time, or ?festive=0 to hide them. -->
   <script>
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    (function (root) {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("motion");
+      var now = new Date(), month = now.getMonth(), day = now.getDate();
+      var ask = /[?&]festive=([01])/.exec(window.location.search);
+      if (ask ? ask[1] === "1" : month === 11 || (month === 0 && day <= 6)) root.classList.add("festive");
+    })(document.documentElement);
   </script>
 </head>
 <body>
@@ -79,7 +86,7 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="signature-square" aria-hidden="true"></span>Graphic Design &amp; Creative Services</p>
+          <p class="eyebrow"><span class="signature-square" aria-hidden="true"></span><span class="season-off">Graphic Design &amp; Creative Services</span><span class="season-on">Merry Christmas from KAAM-J</span></p>
           <h1 class="hero-title" id="hero-title">
             <span class="line">Design that</span>
             <span class="line accent">speaks</span>
@@ -150,8 +157,8 @@
     <section class="section cta-band" aria-labelledby="cta-title">
       <div class="container cta-inner">
         <div>
-          <p class="section-label"><span class="signature-square" aria-hidden="true"></span>Let's work together</p>
-          <h2 class="section-title" id="cta-title">Have a project in mind?</h2>
+          <p class="section-label"><span class="signature-square" aria-hidden="true"></span><span class="season-off">Let's work together</span><span class="season-on">Season's greetings</span></p>
+          <h2 class="section-title" id="cta-title"><span class="season-off">Have a project in mind?</span><span class="season-on">Planning a Christmas or New Year programme?</span></h2>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="contact.html">Start a project</a>
@@ -201,7 +208,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">&copy; <span id="year"></span> KAAM-J GRAPHICS. All rights reserved.</p>
+        <p class="footer-copy">&copy; <span id="year"></span> KAAM-J GRAPHICS. All rights reserved.<span class="season-on"> Merry Christmas!</span></p>
         <a class="to-top" href="#main">Back to top
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
         </a>

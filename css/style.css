@@ -798,7 +798,19 @@ ul { list-style: none; }
 .to-top:hover svg { transform: translateY(-3px); }
 
 
-/* ---------- 9a. Phones: a calmer layout ----------
+/* ---------- 9a. Christmas ----------
+   Shown when <html> has the "festive" class (1 December to 6 January;
+   see the script in each page's <head>). Text has a normal version
+   (.season-off) and a Christmas version (.season-on). */
+.season-on { display: none; }
+.festive .season-on { display: inline; }
+.festive .season-off { display: none; }
+/* Home: falling squares behind the hero (drawn by main.js, section 10) */
+.hero-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > .container { position: relative; z-index: 1; }
+
+
+/* ---------- 9b. Phones: a calmer layout ----------
    Fewer things side by side, more space around each design.
    Larger screens are not affected. */
 @media (max-width: 599.98px) {

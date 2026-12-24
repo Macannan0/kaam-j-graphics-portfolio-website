@@ -9,6 +9,7 @@
    7. Enquiry form (WhatsApp / email)
    8. Photo collage (deal-in, photo swaps, tilt)
    9. Scroll reveal
+   10. Christmas snow (Home hero, December to 6 January)
    ============================================================= */
 
 (function () {
@@ -393,6 +394,88 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
     targets.forEach((el) => revealer.observe(el));
+  }
+
+
+  /* ---------- 10. Christmas snow ----------
+     While the "festive" class is on (1 December to 6 January, see <head>),
+     small squares, the shape of the blue square in the logo, drift down
+     behind the Home hero: mostly off-white, a few red and blue.
+     Off for reduced motion; pauses when the hero is off screen or the
+     tab is hidden.                                                      */
+  const root = document.documentElement;
+  const hero = document.querySelector(".hero");
+  if (hero && root.classList.contains("festive") && root.classList.contains("motion") &&
+      "IntersectionObserver" in window && "ResizeObserver" in window) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "hero-snow";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, last = 0, running = false, onScreen = true;
+    const flakes = [];
+
+    const makeFlake = (fromTop) => {
+      const pick = Math.random();
+      const brand = pick < 0.07 ? "#3b4dff" : pick < 0.17 ? "#fe100e" : "";
+      return {
+        x: Math.random() * w,
+        y: fromTop ? -12 - Math.random() * 60 : Math.random() * h,
+        size: 1.5 + Math.random() * 3.5,
+        speed: 14 + Math.random() * 30,          // pixels per second
+        sway: 6 + Math.random() * 18,
+        phase: Math.random() * Math.PI * 2,
+        angle: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 1.2,
+        colour: brand || "#f2efe9",
+        alpha: brand ? 0.9 : 0.3 + Math.random() * 0.5,
+      };
+    };
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth;
+      h = hero.clientHeight;
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(50, Math.round((w * h) / 22000));
+      while (flakes.length < count) flakes.push(makeFlake(false));
+      flakes.length = count;
+    };
+
+    const frame = (time) => {
+      if (!running) return;
+      const dt = Math.min(0.05, (time - (last || time)) / 1000);
+      last = time;
+      ctx.clearRect(0, 0, w, h);
+      flakes.forEach((f) => {
+        f.y += f.speed * dt;
+        f.phase += dt * 0.8;
+        f.angle += f.spin * dt;
+        if (f.y > h + 12) Object.assign(f, makeFlake(true));
+        ctx.save();
+        ctx.translate(f.x + Math.sin(f.phase) * f.sway, f.y);
+        ctx.rotate(f.angle);
+        ctx.globalAlpha = f.alpha;
+        ctx.fillStyle = f.colour;
+        ctx.fillRect(-f.size / 2, -f.size / 2, f.size, f.size);
+        ctx.restore();
+      });
+      window.requestAnimationFrame(frame);
+    };
+
+    const update = () => {
+      const want = onScreen && !document.hidden;
+      if (want && !running) { running = true; last = 0; window.requestAnimationFrame(frame); }
+      else if (!want) running = false;
+    };
+
+    resize();
+    new ResizeObserver(resize).observe(hero);
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(hero);
+    document.addEventListener("visibilitychange", update);
+    update();
   }
 
 })();
