@@ -808,23 +808,23 @@ ul { list-style: none; }
 /* Home: falling squares behind the hero (drawn by main.js, section 10) */
 .hero-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero > .container { position: relative; z-index: 1; }
-/* Logo: a Santa hat on the white A. Sized and placed from the logo's
+/* Logo: a Santa hat perched on the K, tilted, pompom hanging left. Sized and placed from the logo's
    height (--logo-h), so it fits the header and the footer logo alike. */
 .brand { --logo-h: 30px; }
 .brand-stacked { --logo-h: 44px; }
 .festive .brand-hat {
   display: block; position: absolute; z-index: 1; pointer-events: none;
-  width: calc(var(--logo-h) * 0.62); height: auto;
-  left: calc(var(--logo-h) * 0.64); top: calc(var(--logo-h) * -0.4);
-  transform: rotate(-8deg); transform-origin: 45% 85%;
+  width: calc(var(--logo-h) * 0.7); height: auto;
+  left: calc(var(--logo-h) * -0.22); top: calc(var(--logo-h) * -0.46);
+  transform: rotate(-20deg); transform-origin: 52% 80%;
   transition: transform var(--dur) var(--ease);
 }
-.festive a.brand:hover .brand-hat { transform: rotate(-16deg) translateY(-2px); }
+.festive a.brand:hover .brand-hat { transform: rotate(-28deg) translateY(-2px); }
 .motion.festive .site-header .brand-hat { animation: hat-drop 0.9s var(--ease) 0.4s backwards; }
 @keyframes hat-drop {
-  0%   { transform: translateY(-14px) rotate(14deg); opacity: 0; }
-  60%  { transform: translateY(1px) rotate(-12deg); opacity: 1; }
-  100% { transform: rotate(-8deg); }
+  0%   { transform: translateY(-14px) rotate(6deg); opacity: 0; }
+  60%  { transform: translateY(1px) rotate(-26deg); opacity: 1; }
+  100% { transform: rotate(-20deg); }
 }
 
 
